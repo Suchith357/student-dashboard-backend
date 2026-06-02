@@ -1,3 +1,4 @@
+require("dotenv").config();
 const mongoose = require("mongoose");
 const Student = require("./models/Student");
 const User = require("./models/User");
@@ -5,7 +6,7 @@ const express = require("express");
 const cors = require("cors");
 const app = express();
 mongoose
-  .connect("mongodb://localhost:27017/studentDashboard")
+  .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("MongoDB Connected");
   })
